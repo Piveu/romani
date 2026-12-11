@@ -1,0 +1,141 @@
+[DOCUMENT]
+TITLE: Romani Stakeholders
+
+[GRAMMAR]
+IMPORT_FROM_FILE: piveu.sgra
+
+[TEXT]
+STATEMENT: >>>
+Stakeholder classes of romani (ISO/IEC/IEEE 29148:2018, 6.3.3.2). Roles only: the names of the people who represent each class live in SharePoint, never here.
+
+Classes are coarse on purpose. No hospital has been deployed yet, so a class is split only when a real site shows two roles with different needs.
+
+CLASS uses the 29148 life-cycle roles. MERGED_FROM lists the names used in the legacy requirements (pirineu-core, StrictDoc migration of 2026-12-11), so legacy STAKEHOLDER values can be mapped to these classes.
+<<<
+
+[[SECTION]]
+TITLE: Piveu
+
+[STAKEHOLDER]
+UID: ST-001
+TITLE: Piveu Product Development
+STATEMENT: >>>
+Designs, builds and maintains romani's software and hardware, and sets the product's priorities.
+<<<
+CLASS: Developing, Maintaining
+MERGED_FROM: Piveu, Piveu Product Ownership, Piveu Product Development
+
+[STAKEHOLDER]
+UID: ST-002
+TITLE: Piveu Service
+STATEMENT: >>>
+Prepares the hardware, installs and configures romani sites, and supports them on site or remotely. Anyone installing on Piveu's behalf belongs here.
+<<<
+CLASS: Maintaining, Operating
+MERGED_FROM: Piveu Field Engineer, Piveu Support, Piveu Manufacturing, Piveu Delegated Installer, Third Party Installer
+
+[STAKEHOLDER]
+UID: ST-003
+TITLE: Piveu Regulatory
+STATEMENT: >>>
+Keeps romani compliant with the regulations that apply to it, and speaks for the Regulators inside Piveu.
+<<<
+CLASS: Regulatory
+
+[STAKEHOLDER]
+UID: ST-004
+TITLE: Piveu Clinical Coordinator
+STATEMENT: >>>
+Brings clinical domain knowledge of how operating rooms work, and sets up the notifications with each site's surgical team.
+<<<
+CLASS: Developing, Operating
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Hospital
+
+[STAKEHOLDER]
+UID: ST-005
+TITLE: Hospital Management
+STATEMENT: >>>
+Decides on and pays for romani, and owns the hospital's quality and accreditation, which need auditable records.
+<<<
+CLASS: Acquirer
+MERGED_FROM: Hospital Acquirer, Hospital Accreditation
+
+[STAKEHOLDER]
+UID: ST-006
+TITLE: Hospital IT
+STATEMENT: >>>
+Runs the hospital network and user access, authorizes Piveu's remote access, and is responsible for information security and the hospital's technical equipment.
+<<<
+CLASS: Operating
+MERGED_FROM: Hospital IT, Hospital Information Security Officer, Hospital Biomedical Engineering
+
+[STAKEHOLDER]
+UID: ST-007
+TITLE: Data Privacy Officer
+STATEMENT: >>>
+Ensures that romani's processing of personal data, including video of operating room staff, complies with the GDPR.
+<<<
+CLASS: Other
+
+[STAKEHOLDER]
+UID: ST-008
+TITLE: Operation Room Responsible
+STATEMENT: >>>
+Keeps romani working in the operating room: sensors charged, configuration right, like-for-like sensor swaps guided by Piveu Service, and faults reported to Piveu.
+<<<
+CLASS: Operating
+MERGED_FROM: Operation Room Responsible, Hospital Delegated Owner
+
+[STAKEHOLDER]
+UID: ST-009
+TITLE: Surgical Team
+STATEMENT: >>>
+Works inside the operating room and receives romani's feedback and notifications during the operation.
+<<<
+CLASS: User
+MERGED_FROM: Surgical Team, OR Clinical Staff
+
+[STAKEHOLDER]
+UID: ST-010
+TITLE: Infection Control
+STATEMENT: >>>
+Analyses romani's data and reports from outside the operating room.
+<<<
+CLASS: User
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: External
+
+[STAKEHOLDER]
+UID: ST-011
+TITLE: Regulators
+STATEMENT: >>>
+Public bodies that check products placed on the EU market. They can request romani's technical file, fine Piveu, or order romani off the market. Piveu does not deal with them unless they ask.
+
+Concrete bodies: TBD per market (for example, the national radio authority under RED and the national data protection authority).
+
+The regulations themselves (CRA, RED, LVD, ...) are not stakeholders: they are sources of constraints.
+<<<
+CLASS: Regulatory
+REPRESENTED_BY: Piveu Regulatory
+MERGED_FROM: European Regulation, EU CRA Market Surveillance
+
+[[/SECTION]]
+
+[[SECTION]]
+TITLE: Dropped candidates
+
+[TEXT]
+STATEMENT: >>>
+- Piveu Administrator: a user account with permissions, not a stakeholder. Belongs in the access requirements.
+- Hospital User (non-surgical user): only reads data, which Infection Control and Hospital Management already cover.
+- Patients: their privacy is represented by the Data Privacy Officer.
+<<<
+
+[[/SECTION]]
